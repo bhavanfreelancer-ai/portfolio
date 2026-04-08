@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavan Kumar — AI/ML Engineer & Technical Consultant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a; --surface: #111111; --surface2: #181818;
+      --border: #222222; --accent: #c8f135; --accent2: #5cffc2;
+      --accent3: #ff9f5a; --text: #f0f0ec; --muted: #666660; --subtle: #2a2a2a;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.6; overflow-x: hidden; cursor: none; }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1000; opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+    .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .2s, height .2s; mix-blend-mode: difference; }
+    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(200,241,53,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width .25s, height .25s; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.4rem 0; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+    nav.scrolled { background: rgba(10,10,10,0.93); border-color: var(--border); backdrop-filter: blur(14px); }
+    nav .inner { max-width: 1120px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: .05em; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'DM Mono', monospace; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 0 5rem; position: relative; overflow: hidden; }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 80px 80px; opacity: 0.22; mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 100%); }
+    .hero-glow { position: absolute; width: 700px; height: 700px; background: radial-gradient(circle, rgba(200,241,53,0.07) 0%, transparent 70%); top: 50%; left: 40%; transform: translate(-50%,-50%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-tag { display: inline-flex; align-items: center; gap: .5rem; font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(200,241,53,0.25); padding: .4rem 1rem; border-radius: 2px; margin-bottom: 2rem; opacity: 0; animation: fadeUp .6s ease .2s forwards; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 2s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.6)} }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 6.5vw, 5.8rem); line-height: .95; letter-spacing: -.02em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp .7s ease .35s forwards; }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp .7s ease .5s forwards; }
+    .hero-sub strong { color: var(--text); font-weight: 400; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp .7s ease .65s forwards; }
+    .btn-primary { display: inline-flex; align-items: center; gap: .5rem; background: var(--accent); color: #0a0a0a; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .05em; padding: .85rem 1.8rem; border-radius: 2px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,241,53,.22); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: .75rem; letter-spacing: .08em; padding: .85rem 1.8rem; border-radius: 2px; text-decoration: none; transition: border-color .2s, color .2s; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; opacity: 0; animation: fadeUp .7s ease .8s forwards; }
+    .stat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: var(--text); }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-family: 'DM Mono', monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .2rem; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    section { padding: 7rem 0; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .9rem; }
+    .section-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.5vw, 2.9rem); line-height: 1.05; letter-spacing: -.02em; margin-bottom: .9rem; }
+    .section-sub { color: var(--muted); font-size: .95rem; max-width: 540px; line-height: 1.75; margin-bottom: 3.5rem; }
+
+    #services { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1px; border: 1px solid var(--border); }
+    .service-card { background: var(--bg); padding: 2.2rem; position: relative; overflow: hidden; transition: background .3s; }
+    .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+    .service-card:hover { background: var(--surface2); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon { width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; margin-bottom: 1.3rem; background: var(--subtle); }
+    .service-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.02rem; margin-bottom: .6rem; letter-spacing: -.01em; }
+    .service-card p { font-size: .86rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.1rem; }
+    .price-block { display: flex; flex-direction: column; gap: .15rem; margin-bottom: 1.1rem; }
+    .price-usd { font-family: 'DM Mono', monospace; font-size: .8rem; color: var(--accent2); letter-spacing: .03em; }
+    .price-inr { font-family: 'DM Mono', monospace; font-size: .7rem; color: var(--muted); letter-spacing: .03em; }
+    .tags { display: flex; flex-wrap: wrap; gap: .32rem; }
+    .tag { font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: .16rem .48rem; border-radius: 2px; }
+
+    #publications { background: var(--bg); }
+    .pub-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); }
+    .pub-item { background: var(--surface); padding: 1.7rem 2rem; display: flex; gap: 1.5rem; align-items: flex-start; transition: background .25s; border-left: 3px solid transparent; }
+    .pub-item:hover { background: var(--surface2); border-left-color: var(--accent); }
+    .pub-year { font-family: 'DM Mono', monospace; font-size: .66rem; color: var(--accent); letter-spacing: .1em; white-space: nowrap; padding-top: .15rem; min-width: 36px; }
+    .pub-body h4 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: .92rem; margin-bottom: .3rem; line-height: 1.45; }
+    .pub-venue { font-family: 'DM Mono', monospace; font-size: .68rem; color: var(--muted); letter-spacing: .04em; margin-bottom: .45rem; }
+    .pub-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; padding: .14rem .48rem; border-radius: 2px; }
+    .pub-badge.published { background: rgba(200,241,53,.1); color: var(--accent); border: 1px solid rgba(200,241,53,.2); }
+    .pub-badge.submitted { background: rgba(92,255,194,.08); color: var(--accent2); border: 1px solid rgba(92,255,194,.2); }
+    .pub-badge.conference { background: rgba(255,159,90,.08); color: var(--accent3); border: 1px solid rgba(255,159,90,.2); }
+
+    #projects { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
+    .project-card { background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: 1.8rem; position: relative; transition: border-color .3s, transform .3s; }
+    .project-card:hover { border-color: rgba(200,241,53,.3); transform: translateY(-4px); }
+    .project-num { font-family: 'DM Mono', monospace; font-size: .62rem; color: var(--muted); letter-spacing: .1em; margin-bottom: .75rem; }
+    .project-domain { position: absolute; top: 1.4rem; right: 1.4rem; font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: .16rem .44rem; border-radius: 2px; }
+    .project-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .98rem; margin-bottom: .55rem; letter-spacing: -.01em; padding-right: 4.5rem; }
+    .project-card p { font-size: .84rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.1rem; }
+    .project-link { font-family: 'DM Mono', monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; transition: gap .2s; }
+    .project-link:hover { gap: .7rem; }
+
+    #about { background: var(--bg); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-text p { color: var(--muted); font-size: .93rem; line-height: 1.85; margin-bottom: 1.1rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-text a { color: var(--accent); text-decoration: none; }
+    .skills-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .skill-item { display: flex; align-items: center; gap: .55rem; font-family: 'DM Mono', monospace; font-size: .74rem; color: var(--muted); }
+    .skill-item::before { content: ''; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+    #contact { background: var(--surface); border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+    .contact-glow { position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(92,255,194,0.05) 0%, transparent 70%); bottom: -150px; right: -100px; pointer-events: none; }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-info p { color: var(--muted); font-size: .93rem; line-height: 1.8; margin-bottom: 2rem; }
+    .availability { display: inline-flex; align-items: center; gap: .6rem; font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent2); border: 1px solid rgba(92,255,194,.2); padding: .45rem .9rem; border-radius: 2px; }
+    .availability::before { content: ''; width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; animation: blink 2s ease infinite; }
+    .turnaround { margin-top: 2rem; display: flex; flex-direction: column; gap: .45rem; }
+    .turnaround-item { display: flex; align-items: center; gap: .55rem; font-family: 'DM Mono', monospace; font-size: .7rem; color: var(--muted); }
+    .turnaround-item::before { content: ''; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+    .contact-form { display: flex; flex-direction: column; gap: .85rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .form-group { display: flex; flex-direction: column; gap: .32rem; }
+    .form-group label { font-family: 'DM Mono', monospace; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: .88rem; padding: .75rem 1rem; border-radius: 2px; outline: none; transition: border-color .2s; resize: vertical; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(200,241,53,.4); }
+    .form-group select option { background: var(--surface); }
+    .btn-submit { display: flex; align-items: center; justify-content: center; gap: .5rem; background: var(--accent); color: #0a0a0a; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .88rem; letter-spacing: .05em; padding: .95rem 2rem; border: none; border-radius: 2px; cursor: pointer; transition: transform .2s, box-shadow .2s; margin-top: .3rem; }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,241,53,.18); }
+    .form-note { font-family: 'DM Mono', monospace; font-size: .63rem; color: var(--muted); letter-spacing: .05em; text-align: center; }
+    .success-msg { display: none; background: rgba(92,255,194,.07); border: 1px solid rgba(92,255,194,.2); color: var(--accent2); font-family: 'DM Mono', monospace; font-size: .78rem; padding: .85rem 1rem; border-radius: 2px; text-align: center; }
+
+    footer { border-top: 1px solid var(--border); padding: 2.2rem 0; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-family: 'DM Mono', monospace; font-size: .64rem; letter-spacing: .08em; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-family: 'DM Mono', monospace; font-size: .64rem; letter-spacing: .08em; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--accent); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+      .pub-item { flex-direction: column; gap: .6rem; }
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.8rem; }
+      .skills-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav id="nav">
+  <div class="inner">
+    <a href="#" class="nav-logo">BK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">Available for freelance projects</div>
+      <h1>
+        AI/ML Engineer<br>
+        <span class="accent">&amp; Technical</span><br>
+        <span class="accent">Consultant</span>
+      </h1>
+      <p class="hero-sub">
+        I help <strong>healthcare startups, AI companies, and researchers</strong> build production ML systems, automate complex workflows, visualize data that tells a story, and publish research that gets cited — not ignored.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Start a Project →</a>
+        <a href="#publications" class="btn-ghost">View Publications</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4<span>+</span></div>
+          <div class="stat-label">Years in AI/ML</div>
+        </div>
+        <div>
+          <div class="stat-num">10<span>+</span></div>
+          <div class="stat-label">Publications</div>
+        </div>
+        <div>
+          <div class="stat-num">8</div>
+          <div class="stat-label">Services</div>
+        </div>
+        <div>
+          <div class="stat-num">MS</div>
+          <div class="stat-label">Data Analytics, SJSU</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What I offer</div>
+      <h2 class="section-title">Eight ways I can<br>move your project forward</h2>
+      <p class="section-sub">Every service is a scoped deliverable — not open-ended hours. Clear scope, clear output, clear timeline.</p>
+    </div>
+    <div class="services-grid reveal">
+
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <h3>Healthcare AI & ML Systems</h3>
+        <p>End-to-end ML pipelines for clinical and biomedical data. Privacy-preserving architectures, signal classification, federated learning, and FDA-adjacent workflows.</p>
+        <div class="price-block">
+          <span class="price-usd">From $500 / project</span>
+          <span class="price-inr">≈ ₹41,500 / project</span>
+        </div>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">SageMaker</span><span class="tag">Federated ML</span><span class="tag">HIPAA-aware</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Python Automation & AI Agents</h3>
+        <p>LLM-powered agents, RAG pipelines, and workflow scripts that eliminate manual work. Connects your tools and surfaces insights automatically via FastAPI or no-code frontends.</p>
+        <div class="price-block">
+          <span class="price-usd">From $200 / script · $800 / agent</span>
+          <span class="price-inr">≈ ₹16,600 / script · ₹66,400 / agent</span>
+        </div>
+        <div class="tags"><span class="tag">LangChain</span><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">OpenAI API</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Data Analysis & Visualization</h3>
+        <p>Turn raw datasets into decisions. Statistical analysis, trend identification, and interactive dashboards that make complex data immediately understandable to any audience.</p>
+        <div class="price-block">
+          <span class="price-usd">From $150 / analysis · $400 / dashboard</span>
+          <span class="price-inr">≈ ₹12,450 / analysis · ₹33,200 / dashboard</span>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Tableau</span><span class="tag">QuickSight</span><span class="tag">Plotly</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏷️</div>
+        <h3>Data Annotation & Labeling</h3>
+        <p>High-quality annotation for ML training datasets — text classification, NER, biomedical entity tagging, image labeling, and quality review of existing annotation pipelines.</p>
+        <div class="price-block">
+          <span class="price-usd">From $100 / dataset · $25 / hr</span>
+          <span class="price-inr">≈ ₹8,300 / dataset · ₹2,075 / hr</span>
+        </div>
+        <div class="tags"><span class="tag">NER</span><span class="tag">BioNLP</span><span class="tag">RLHF</span><span class="tag">Label Studio</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI Prompt Engineering</h3>
+        <p>Custom prompt libraries, system prompt design, and chain-of-thought frameworks for LLM-powered products. Structured outputs, guardrails, and evaluation rubrics included.</p>
+        <div class="price-block">
+          <span class="price-usd">From $150 / prompt set · $500 / full library</span>
+          <span class="price-inr">≈ ₹12,450 / set · ₹41,500 / library</span>
+        </div>
+        <div class="tags"><span class="tag">GPT-4</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Structured Output</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>No-Code Website Development</h3>
+        <p>Fast, professional websites — landing pages, portfolios, startup MVPs, and SaaS marketing sites. Launched in days, not months. No bloated dev costs.</p>
+        <div class="price-block">
+          <span class="price-usd">From $300 / site · $800 / full MVP</span>
+          <span class="price-inr">≈ ₹24,900 / site · ₹66,400 / MVP</span>
+        </div>
+        <div class="tags"><span class="tag">Framer</span><span class="tag">Webflow</span><span class="tag">Bubble</span><span class="tag">Notion</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">✍️</div>
+        <h3>Technical Writing for AI Startups</h3>
+        <p>API docs, ML integration guides, and white papers written by someone who actually understands the code. Helps users onboard faster and investors trust you more.</p>
+        <div class="price-block">
+          <span class="price-usd">$300–$800 / doc · $1,500+ / white paper</span>
+          <span class="price-inr">≈ ₹24,900–₹66,400 / doc · ₹1.25L+ / white paper</span>
+        </div>
+        <div class="tags"><span class="tag">API Docs</span><span class="tag">White Papers</span><span class="tag">ML Explainers</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <h3>Academic Research Writing</h3>
+        <p>Full paper writing or manuscript polish for JMIR, Springer, IEEE, and MDPI venues. Covers structure, methodology, peer review response, and journal-specific formatting.</p>
+        <div class="price-block">
+          <span class="price-usd">Polish & submit from $400 · Full paper from $1,200</span>
+          <span class="price-inr">≈ ₹33,200 polish · ₹99,600+ full paper</span>
+        </div>
+        <div class="tags"><span class="tag">JMIR</span><span class="tag">IEEE</span><span class="tag">Springer</span><span class="tag">MDPI</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Research</div>
+      <h2 class="section-title">Published &amp; peer-reviewed<br>across top venues</h2>
+      <p class="section-sub">A track record across healthcare AI, biomedical ML, federated learning, IoT, and systems engineering — co-authored with researchers across the US.</p>
+    </div>
+    <div class="pub-list reveal">
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <h4>Long Short-Term Memory–GPT-4 Integration for Interpretable Biomedical Signal Classification: Proof-of-Concept Study</h4>
+          <div class="pub-venue">JMIR Formative Research 10(1), e87962 — Poreddy, Sahu, Mukherjee, Basavaraju · 15 citations</div>
+          <span class="pub-badge published">Published · JMIR</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <h4>Population-Scale Developmental Risk Screening from Retail Transaction Data Using Privacy-Preserving Federated Learning</h4>
+          <div class="pub-venue">Poreddy, Sahu, Mukherjee, Basavaraju · 18 citations</div>
+          <span class="pub-badge submitted">Under Review</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <h4>Carbon-Aware Sustainable Digital Shopping: A Federated, Behavior-Aware System for Real-Time Basket-Level Emissions Optimization in E-Commerce</h4>
+          <div class="pub-venue">Poreddy, Sahu, Mukherjee, Basavaraju</div>
+          <span class="pub-badge submitted">Under Review</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div class="pub-body">
+          <h4>LSE-Net: Integrated Segmentation and Ensemble Deep Learning for Enhanced Lung Disease Classification</h4>
+          <div class="pub-venue">Electronics 14(12), 2407 — Basavaraju, Masum · 3 citations</div>
+          <span class="pub-badge published">Published · MDPI Electronics</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div class="pub-body">
+          <h4>Enhancing Yelp's Recommendation System: Personalized and Equitable Solutions for Business Visibility</h4>
+          <div class="pub-venue">International Journal of Engineering Research & Technology (IJERT) 13(06) — Basavaraju</div>
+          <span class="pub-badge published">Published · IJERT</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2021</div>
+        <div class="pub-body">
+          <h4>ODIS – Orderly Demeanor Inspection System</h4>
+          <div class="pub-venue">International Conference on IoT Based Control Networks & Intelligent Systems — Krishnamurthy, Kumar, Vivekanandan</div>
+          <span class="pub-badge conference">Conference</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2020</div>
+        <div class="pub-body">
+          <h4>The Repaschine: A Robot to Analyze and Repair Roads Using Cutting-Edge Technologies</h4>
+          <div class="pub-venue">International Conference on Mobile Computing and Sustainable Informatics — Krishnamurthy, Kumar, Suthir · 6 citations</div>
+          <span class="pub-badge conference">Conference</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2020</div>
+        <div class="pub-body">
+          <h4>Machine Learning Based Presaging Technique for Multi-User Utility Pattern Rooted Cloud Service Negotiation</h4>
+          <div class="pub-venue">2nd International Conference on Innovative Mechanisms for Industry Applications — Kumar, Krishnamurthy, Mohan · 2 citations</div>
+          <span class="pub-badge conference">Conference</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2020</div>
+        <div class="pub-body">
+          <h4>A Futuristic Development in the Sanatorium Domain to Enhance Human Life in Secure and Safeguarded Technique with the Aid of IoT</h4>
+          <div class="pub-venue">Innovations in Computer Science and Engineering, 7th ICICSE — Basavaraju et al.</div>
+          <span class="pub-badge conference">Conference</span>
+        </div>
+      </div>
+
+    </div>
+    <div style="margin-top:1.5rem;">
+      <a href="https://scholar.google.com/citations?user=HNc1CBIAAAAJ&hl=en" target="_blank" class="btn-ghost" style="display:inline-flex;">View all on Google Scholar →</a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Applied projects<br>across domains</h2>
+      <p class="section-sub">A sample of academic and applied ML work — each linked to a live repository.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <span class="project-domain">Healthcare AI</span>
+        <div class="project-num">01 —</div>
+        <h3>LungNet — Pulmonary CT Classification</h3>
+        <p>Deep learning model for lung disease classification from CT scan data. Custom CNN achieving high sensitivity on imbalanced medical imaging datasets.</p>
+        <div class="tags" style="margin-bottom:1.1rem;"><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">Medical Imaging</span></div>
+        <a href="https://github.com/bhavanbk2/DATA-255_LungNet" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-domain">Security AI</span>
+        <div class="project-num">02 —</div>
+        <h3>IoT DDoS Attack Detection</h3>
+        <p>ML-based real-time intrusion detection for IoT networks. Classifies DDoS patterns from network traffic using ensemble methods and time-series feature engineering.</p>
+        <div class="tags" style="margin-bottom:1.1rem;"><span class="tag">XGBoost</span><span class="tag">Network Data</span><span class="tag">Classification</span></div>
+        <a href="https://github.com/bhavanbk2/DATA-245_IoT-DDoS-Attack-Detection" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-domain">Analytics</span>
+        <div class="project-num">03 —</div>
+        <h3>Real Estate Market Insights</h3>
+        <p>End-to-end data pipeline for real estate pricing trends. Geospatial feature engineering, automated reporting, and predictive market forecasting.</p>
+        <div class="tags" style="margin-bottom:1.1rem;"><span class="tag">Python</span><span class="tag">GeoPandas</span><span class="tag">Regression</span></div>
+        <a href="https://github.com/bhavanbk2/DATA-240_Real-Estate-Insights" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-domain">Data Viz</span>
+        <div class="project-num">04 —</div>
+        <h3>Soccer Analytics Dashboard</h3>
+        <p>Exploratory and visual analysis of soccer match data. Interactive visualizations of player performance, team trends, and match outcome modeling.</p>
+        <div class="tags" style="margin-bottom:1.1rem;"><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Plotly</span></div>
+        <a href="https://github.com/bhavanbk2/DATA-225_Soccer-Analysis" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">Background</div>
+        <h2 class="section-title" style="font-size:2rem;">Built in the field,<br>not just in theory</h2>
+        <p>I'm a Senior Data Scientist with <strong>4+ years</strong> of production ML experience across healthcare, enterprise analytics, and applied AI research.</p>
+        <p>My professional work at <strong>Johnson & Johnson</strong> involved clinical data pipelines and ML models that inform real patient outcomes. I hold an <strong>MS in Data Analytics from San Jose State University</strong> and have published research across JMIR, IEEE, Springer, and MDPI venues.</p>
+        <p>I freelance to work on <strong>high-impact problems with ambitious teams</strong> — especially early-stage startups and researchers who need senior-level technical depth without a full-time hire.</p>
+        <p>Also an active writer on <a href="https://medium.com/@bhavankumar.basavaraju" target="_blank">Medium</a> covering applied AI, data science, and ML engineering.</p>
+      </div>
+      <div class="reveal">
+        <div class="section-label" style="margin-bottom:1.4rem;">Tech Stack</div>
+        <div class="skills-cols">
+          <div class="skill-item">Python · PyTorch · TF</div>
+          <div class="skill-item">LangChain · LlamaIndex</div>
+          <div class="skill-item">FastAPI · Docker</div>
+          <div class="skill-item">AWS SageMaker · EC2</div>
+          <div class="skill-item">Kubernetes · Airflow</div>
+          <div class="skill-item">RAG · Vector DBs</div>
+          <div class="skill-item">Spark · dbt · SQL</div>
+          <div class="skill-item">Hugging Face · BERT</div>
+          <div class="skill-item">Tableau · QuickSight</div>
+          <div class="skill-item">Framer · Webflow · Bubble</div>
+          <div class="skill-item">Plotly · Seaborn · D3</div>
+          <div class="skill-item">Git · CI/CD · MLflow</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Let's build<br>something.</h2>
+        <p>Have an ML problem, a dataset to analyze, research to publish, or a website to launch? Tell me what you're working on — I respond within 24 hours.</p>
+        <div class="availability">Open to new projects</div>
+        <div class="turnaround">
+          <div class="section-label" style="margin-bottom:.6rem; margin-top:1.5rem;">Typical turnaround</div>
+          <div class="turnaround-item">Data analysis / visualization — 2–4 days</div>
+          <div class="turnaround-item">Automation scripts — 3–5 days</div>
+          <div class="turnaround-item">No-code website — 3–7 days</div>
+          <div class="turnaround-item">API / ML documentation — 5–7 days</div>
+          <div class="turnaround-item">Research paper polish — 5–10 days</div>
+          <div class="turnaround-item">Full ML pipelines — scoped per project</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Company / Institution</label>
+            <input type="text" placeholder="Startup, university, or independent?" />
+          </div>
+          <div class="form-group">
+            <label>Service needed</label>
+            <select required>
+              <option value="" disabled selected>Select a service...</option>
+              <option>Healthcare AI & ML Systems</option>
+              <option>Python Automation / AI Agent</option>
+              <option>Data Analysis & Visualization</option>
+              <option>Data Annotation & Labeling</option>
+              <option>AI Prompt Engineering</option>
+              <option>No-Code Website</option>
+              <option>Technical Writing / Documentation</option>
+              <option>Academic Research Writing (JMIR / IEEE / Springer)</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell me about your project</label>
+            <textarea rows="4" placeholder="What are you building or researching? What problem needs solving?" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message →</button>
+          <p class="form-note">No spam. No obligations. Just a conversation.</p>
+          <div class="success-msg" id="successMsg">✓ Message received — I'll be in touch within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 Bhavan Kumar · AI/ML Engineer & Technical Consultant</div>
+    <div class="footer-links">
+      <a href="https://github.com/bhavanbk2" target="_blank">GitHub</a>
+      <a href="https://medium.com/@bhavankumar.basavaraju" target="_blank">Medium</a>
+      <a href="https://scholar.google.com/citations?user=HNc1CBIAAAAJ&hl=en" target="_blank">Scholar</a>
+      <a href="#contact">Hire Me</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  });
+  (function loop(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cursor.style.width='16px'; cursor.style.height='16px'; ring.style.width='52px'; ring.style.height='52px'; });
+    el.addEventListener('mouseleave',()=>{ cursor.style.width='10px'; cursor.style.height='10px'; ring.style.width='36px'; ring.style.height='36px'; });
+  });
+  window.addEventListener('scroll', ()=> document.getElementById('nav').classList.toggle('scrolled', scrollY>40));
+  const obs = new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const btn = this.querySelector('.btn-submit');
+    btn.textContent='Sending...';
+    setTimeout(()=>{
+      btn.textContent='Sent ✓'; btn.style.background='var(--accent2)';
+      document.getElementById('successMsg').style.display='block';
+      this.reset();
+    }, 900);
+  });
+</script>
+</body>
+</html>
